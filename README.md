@@ -1,4 +1,4 @@
-# Bit Utils · TypeScript 工具库架构教学 Demo
+# Bit Utils · TypeScript 工具库架构 Demo
 
 从一个小型工具库学习工程框架搭建：**模块分层 → 公共 API → 环境适配 → 类型约束 → 构建产物 → 自动化测试 → CI**。重点是理解每层的职责，不是收集更多工具函数。
 
