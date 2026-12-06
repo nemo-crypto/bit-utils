@@ -18,7 +18,10 @@ TypeScript utility library architecture tutorial with pure functions, LRU cache,
 
 ## 第一次动手
 
-运行 `npm ci` 和 `npm run demo`，对照终端输出观察 LRU 淘汰和缓存到期。想改一个最小例子，可以在示例中调整时钟推进幅度，比较到期前后的结果，再运行 `npm run check`。[可执行示例](examples/demo.mjs)
+1. 运行 `npm run demo`，先对照 LRU 输出确认被访问的 A 保留、B 被淘汰。再观察缓存过期后输出 `null`。
+2. 修改 `examples/demo.mjs` 中推进时钟的幅度，在到期前和到期后各运行一次。用 `npm run check` 复核库的现有测试。
+
+[可执行示例](examples/demo.mjs)
 
 ## 五分钟运行
 
