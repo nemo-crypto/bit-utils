@@ -16,6 +16,10 @@ TypeScript utility library architecture tutorial with pure functions, LRU cache,
 - [架构设计](docs/architecture.md)
 <!-- END project-discovery -->
 
+## 第一次动手
+
+运行 `npm ci` 和 `npm run demo`，对照终端输出观察 LRU 淘汰和缓存到期。想改一个最小例子，可以在示例中调整时钟推进幅度，比较到期前后的结果，再运行 `npm run check`。[可执行示例](examples/demo.mjs)
+
 ## 五分钟运行
 
 本地开发和 CI 默认任务使用 `.nvmrc` 指定的 Node.js 24。CI 也用 Node.js 22 跑一遍相同的检查和示例，验证 `package.json` 中声明支持的最低主版本。`checkout` 和 `setup-node` 自身运行于 Node.js 24，项目的 npm 命令使用各 CI 任务选定的 Node.js 版本。
