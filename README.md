@@ -23,6 +23,12 @@ TypeScript utility library architecture tutorial with pure functions, LRU cache,
 
 [可执行示例](examples/demo.mjs)
 
+### 把 TTL 缓存改成边界值练习
+
+运行 `npm run demo`，然后在 `examples/demo.mjs` 里调整示例时钟的推进量，分别停在到期前和到期时。
+
+到期前可读到缓存，到期时应返回 `null`。跑 `npm run check` 对照仓库的到期和异常输入用例。 [查看相关代码或说明](tests/cache.test.mjs)
+
 ## 五分钟运行
 
 本地开发和 CI 默认任务使用 `.nvmrc` 指定的 Node.js 24。CI 也用 Node.js 22 跑一遍相同的检查和示例，验证 `package.json` 中声明支持的最低主版本。`checkout` 和 `setup-node` 自身运行于 Node.js 24，项目的 npm 命令使用各 CI 任务选定的 Node.js 版本。
