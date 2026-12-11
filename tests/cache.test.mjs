@@ -73,6 +73,23 @@ test('非法 TTL、错误类型、序列化丢失数据明确报错', () => {
   assert.equal(storage.getItem('demo:nan'), null);
 });
 
+test('时钟无效时保留现有缓存，不写入新记录', () => {
+  let now = 0;
+  const storage = new MemoryStorage();
+  const cache = new CacheService({ storage, isValue: isString, now: () => now });
+  cache.set('existing', 'value', 100);
+  const original = storage.getItem('demo:existing');
+  for (const invalid of [NaN, Infinity, -Infinity]) {
+    now = invalid;
+    assert.throws(() => cache.get('existing'), RangeError);
+    assert.throws(() => cache.set('new', 'value', 100), RangeError);
+    assert.equal(storage.getItem('demo:existing'), original);
+    assert.equal(storage.getItem('demo:new'), null);
+  }
+  now = 99;
+  assert.equal(cache.get('existing'), 'value');
+});
+
 test('浏览器适配器保留 storage 的 this，存储异常向调用方传播', () => {
   const storage = {
     data: new Map(),
